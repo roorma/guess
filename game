@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guessing Game</title>
+
+    <style>
+        body {
+            background-color: #1e1e3f;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 120px;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 16px;
+            background-color: limegreen;
+            border: none;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            color: yellow;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Guess the Number</h1>
+    <p>Pick a number between <b>10</b> and <b>100</b></p>
+
+    <input id="guess" type="number" min="10" max="100">
+    <button onclick="checkGuess()">Guess</button>
+
+    <div id="result"></div>
+
+    <script>
+        let number = Math.floor(Math.random() * 91) + 10;
+        let attempts = 0;
+
+        function checkGuess() {
+            let guess = Number(document.getElementById("guess").value);
+            attempts++;
+
+            if (guess < 10 || guess > 100) {
+                document.getElementById("result").innerText =
+                    "❗ Choose a number between 10 and 100";
+                return;
+            }
+
+            if (guess === number) {
+                document.getElementById("result").innerText =
+                    "🎉 Correct! You won!";
+            } else if (attempts === 3) {
+                document.getElementById("result").innerText =
+                    "❌ Game over! The number was " + number;
+            } else if (guess < number) {
+                document.getElementById("result").innerText =
+                    "Too small!";
+            } else {
+                document.getElementById("result").innerText =
+                    "Too big!";
+            }
+        }
+    </script>
+
+</body>
+</html>
